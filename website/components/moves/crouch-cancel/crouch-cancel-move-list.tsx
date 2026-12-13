@@ -35,6 +35,22 @@ export function CrouchCancelMoveList(data: Readonly<CrouchCancelMoveListParams>)
       type: MoveType.special,
       name: 'Special',
     },
+    {
+      type: MoveType.tech,
+      name: 'Getups',
+    },
+    {
+      type: MoveType.unknown,
+      name: 'Unknown',
+    },
+    {
+      type: MoveType.edgeAttack,
+      name: 'Edge attacks',
+    },
+    {
+      type: MoveType.kirbySpecial,
+      name: 'Copy abilities',
+    },
   ];
 
   return (
@@ -43,6 +59,10 @@ export function CrouchCancelMoveList(data: Readonly<CrouchCancelMoveListParams>)
         const moves = data.character.moves
           .filter((move) => move.type === type.type && canBeCrouchCanceled(move))
           .sort(sortMoves);
+
+        if (moves.length === 0) {
+          return <div className="hidden flex-0" key={type.type + '-' + data.staleness}></div>;
+        }
 
         return (
           <FightcoreCard key={type.type + '-' + data.staleness}>

@@ -5,6 +5,14 @@ import NextHead from 'next/head';
 
 const patchNotes = [
   {
+    version: '2.0.7',
+    changes: [
+      'Umami tracking is now done on user interaction rather than on page load.',
+      'Added Shieldstun to the move list card and the move summary (thank you Aleks for the report)',
+      'Added multiple missing sections to the crouch cancel calculator (thank you starfused for the report)',
+    ],
+  },
+  {
     version: '2.0.6',
     changes: [
       "Fixed Sheik's grab being frame 7-8 instead of 6-7 (thank you Aitch for the report)",

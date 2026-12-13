@@ -62,6 +62,11 @@ export function getHitboxesSummary(hitboxes: Hitbox[]): MovePropertySummary[] {
   );
   formatter.addIfNotNull('Angle', getUniqueValues(hitboxes.map((hitbox) => hitbox.angle)), (value) => `${value}`);
   formatter.addIfNotNull('Effect', getUniqueValues(hitboxes.map((hitbox) => hitbox.effect)), (value) => `${value}`);
+  formatter.addIfNotNull(
+    'Shieldstun',
+    getUniqueValues(hitboxes.map((hitbox) => hitbox.shieldstun)),
+    (value) => `${value}`,
+  );
 
   return formatter.Summary;
 }
@@ -90,6 +95,11 @@ export function getSmallMoveSummary(move: Move, hitboxes: Hitbox[]): MovePropert
     autoCancelText += `${move.autoCancelAfter}> `;
   }
   formatter.addIfNotNull('Autocancel', autoCancelText);
+  formatter.addIfNotNull(
+    'Shieldstun',
+    getUniqueValues(hitboxes.map((hitbox) => hitbox.shieldstun)),
+    (value) => `${value}`,
+  );
   formatter.addIfNotNull('Notes', move.notes, undefined, undefined, 'note');
 
   if (move.isInterpolated) {

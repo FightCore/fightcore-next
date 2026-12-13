@@ -21,7 +21,7 @@ export const MoveCard = (params: MoveCardParams) => {
 
   let sectionHeaders = [
     ['First Active', 'Last Active', 'Total', 'IASA'],
-    ['Landing lag', 'Landing fall special lag', 'Autocancel'],
+    ['Landing lag', 'Landing fall special lag', 'Autocancel', 'Shieldstun'],
     ['Damage', 'Angle', 'Effect'],
     ['Base Knockback', 'Knockback Growth', 'Set Knockback'],
   ];
