@@ -20,7 +20,7 @@ import {
   FaDiscord,
   FaGithub,
   FaGoogleDrive,
-  FaMugHot,
+  FaPatreon,
   FaRobot,
   FaXmark,
 } from 'react-icons/fa6';
@@ -33,7 +33,7 @@ const navLinks = [
   { href: 'https://bot.fightcore.gg', icon: <FaRobot />, label: 'Discord Bot', external: true },
   { href: 'https://drive.fightcore.gg', icon: <FaGoogleDrive />, label: 'Drive', external: true },
   { href: '/credits', icon: <FaAward />, label: 'Credits', external: false },
-  { href: 'https://ko-fi.com/fc_bort', icon: <FaMugHot />, label: 'Ko-fi', external: true },
+  { href: 'https://www.patreon.com/cw/fightcore', icon: <FaPatreon />, label: 'Patreon', external: true },
 ];
 
 const linkClass = 'flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm text-foreground hover:bg-surface-secondary';
@@ -182,14 +182,14 @@ export const NavBar = () => {
           </NextLink>
 
           <a
-            href="https://ko-fi.com/fc_bort"
+            href="https://www.patreon.com/cw/fightcore"
             target="_blank"
             rel="noopener noreferrer"
             className="group text-foreground hover:bg-surface-secondary flex items-center rounded-lg p-2"
             onClick={closeMenu}
           >
-            <FaMugHot />
-            <span className="ms-3">Buy me a coffee</span>
+            <FaPatreon />
+            <span className="ms-3">Patreon</span>
           </a>
 
           <div className="py-2">
