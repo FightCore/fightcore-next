@@ -10,6 +10,7 @@ const patchNotes = [
       'Umami tracking is now done on user interaction rather than on page load.',
       'Added Shieldstun to the move list card and the move summary (thank you Aleks for the report)',
       'Added multiple missing sections to the crouch cancel calculator (thank you starfused for the report)',
+      'Change Ko-Fi to Patreon links',
     ],
   },
   {
