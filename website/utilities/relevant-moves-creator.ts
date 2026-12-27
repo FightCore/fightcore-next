@@ -1,6 +1,11 @@
 import { Character } from '@/models/character';
 import { Move } from '@/models/move';
-import { moveRoute } from './routes';
+import { moveRoute } from '@/utilities/routes';
+
+export interface RelevantMoveCategory {
+  label: string;
+  moves: RelevantMove[];
+}
 
 export interface RelevantMove {
   displayName: string;
@@ -8,30 +13,37 @@ export interface RelevantMove {
 }
 
 const relevantMoves = [
-  ['jab1', 'jab2', 'jab3', 'rjab', 'dattack'],
-  ['fsmash', 'usmash', 'dsmash', 'fsmash2'],
-  ['upb', 'sideb', 'downb', 'neutralb'],
-  ['aupb', 'asideb', 'adownb', 'aneutralb'],
-  ['ftilt', 'utilt', 'dtilt'],
-  ['fair', 'dair', 'uair', 'bair', 'zair'],
-  ['grab', 'dashgrab', 'fthrow', 'uthrow', 'bthrow', 'dthrow'],
-  ['airdodge', 'spotdodge', 'rollforward', 'rollbackwards'],
+  { label: 'Grounded attacks', moves: ['jab1', 'jab2', 'jab3', 'rjab', 'dattack'] },
+  { label: 'Smashes', moves: ['fsmash', 'usmash', 'dsmash', 'fsmash2'] },
+  { label: 'Specials', moves: ['upb', 'sideb', 'downb', 'neutralb'] },
+  { label: 'Specials (air)', moves: ['aupb', 'asideb', 'adownb', 'aneutralb'] },
+  { label: 'Tilts', moves: ['ftilt', 'utilt', 'dtilt'] },
+  { label: 'Aerial attacks', moves: ['fair', 'dair', 'uair', 'bair', 'zair'] },
+  { label: 'Grabs and Throws', moves: ['grab', 'dashgrab', 'fthrow', 'uthrow', 'bthrow', 'dthrow'] },
+  { label: 'Dodges', moves: ['airdodge', 'spotdodge', 'rollforward', 'rollbackwards'] },
 ];
 
-export function createRelevantMoves(move: Move, character: Character): RelevantMove[] {
-  const relatedMoves = relevantMoves.find((groupedMoves) => groupedMoves.includes(move.normalizedName));
-  if (!relatedMoves) {
-    return [];
+export function createRelevantMoves(move: Move, character: Character): RelevantMoveCategory[] {
+  const result: RelevantMoveCategory[] = [];
+
+  for (const section of relevantMoves) {
+    const moves = character.moves.filter(
+      (storedMove) =>
+        section.moves.includes(storedMove.normalizedName) && storedMove.normalizedName !== move.normalizedName,
+    );
+
+    if (!moves) {
+      continue;
+    }
+
+    result.push({
+      label: section.label,
+      moves: moves.map((relatedMove) => ({
+        displayName: relatedMove.name,
+        url: moveRoute(character, relatedMove),
+      })),
+    });
   }
 
-  const moves = character.moves.filter(
-    (storedMove) =>
-      relatedMoves.findIndex((relatedMove) => storedMove.normalizedName === relatedMove) !== -1 &&
-      storedMove.normalizedName !== move.normalizedName,
-  );
-
-  return moves.map((relatedMove) => ({
-    displayName: relatedMove.name,
-    url: moveRoute(character, relatedMove),
-  }));
+  return result;
 }

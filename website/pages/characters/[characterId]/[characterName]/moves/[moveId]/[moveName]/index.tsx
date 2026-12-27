@@ -4,7 +4,7 @@ import MoveAnimationDisplay from '@/components/moves/move-animation-display';
 import MoveAttributeTable from '@/components/moves/move-attribute-table';
 import { MoveHead } from '@/components/moves/move-head';
 import { MoveSummaryTable } from '@/components/moves/move-summary-table';
-import { RelevantMoves } from '@/components/moves/relevant-moves';
+import { RelevantMoves } from '@/components/moves/relevant-moves/relevant-moves';
 import SourceSection from '@/components/moves/source-section';
 import { PageTitle } from '@/components/page-title';
 import { FightcoreCard } from '@/components/ui/fightcore-card';
@@ -137,7 +137,7 @@ export default function MoveIndexPage({ data }: Readonly<InferGetStaticPropsType
           <div className="w-full p-2 md:w-2/3">
             <MoveAnimationDisplay move={data.move} characterName={data.character.name}></MoveAnimationDisplay>
           </div>
-          <div className="flex w-full flex-col gap-3 pb-2 md:w-1/3 md:px-2">
+          <div className="flex w-full flex-col gap-3 p-2 md:w-1/3 md:px-2">
             <div className="w-full">
               <MoveSummaryTable moveSummary={moveSummary} />
             </div>
