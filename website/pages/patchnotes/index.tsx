@@ -5,6 +5,13 @@ import NextHead from 'next/head';
 
 const patchNotes = [
   {
+    version: '2.0.9',
+    changes: [
+      'Changed the relevant moves to other moves, now displays all other moves',
+      'Changed the way the move cards open to be consistent with the other moves',
+    ],
+  },
+  {
     version: '2.0.8',
     changes: ['Renamed Facon Kick to Falcon Kick (thank you starfused for the report)'],
   },

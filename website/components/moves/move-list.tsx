@@ -4,7 +4,7 @@ import { CharacterBase } from '@/models/character';
 import { Move } from '@/models/move';
 import { MoveType } from '@/models/move-type';
 import { useState } from 'react';
-import { FaAngleDown, FaAngleUp } from 'react-icons/fa6';
+import { FaCaretDown, FaCaretRight } from 'react-icons/fa6';
 
 export interface MoveListData {
   name: string;
@@ -22,17 +22,15 @@ export default function MoveList(data: Readonly<MoveListData>) {
       <FightcoreCard.Header>
         <FightcoreCard.Title>
           <button
-            className="flex h-full w-full cursor-pointer items-center justify-between gap-1"
+            className="flex h-full w-full cursor-pointer items-center gap-1"
             onClick={() => setCollapsed(!collapsed)}
           >
+            {collapsed ? (
+              <FaCaretRight className="h-4 w-4"></FaCaretRight>
+            ) : (
+              <FaCaretDown className="h-4 w-4"></FaCaretDown>
+            )}
             <span>{data.name}</span>
-            <div className="float-right">
-              {collapsed ? (
-                <FaAngleDown className="h-4 w-4"></FaAngleDown>
-              ) : (
-                <FaAngleUp className="h-4 w-4"></FaAngleUp>
-              )}
-            </div>
           </button>
         </FightcoreCard.Title>
       </FightcoreCard.Header>
