@@ -29,7 +29,7 @@ export function createRelevantMoves(move: Move, character: Character): RelevantM
   for (const section of relevantMoves) {
     const moves = character.moves.filter(
       (storedMove) =>
-        section.moves.findIndex((relatedMove) => storedMove.normalizedName === relatedMove) !== -1 &&
+        section.moves.some((relatedMove) => storedMove.normalizedName === relatedMove) &&
         storedMove.normalizedName !== move.normalizedName,
     );
 

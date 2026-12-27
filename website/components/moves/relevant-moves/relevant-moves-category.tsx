@@ -26,18 +26,20 @@ export function RelevantMovesCategoryDisplay(params: Readonly<RelevantMovesCateg
 
       className="border-b border-gray-200 px-4 py-2 dark:border-slate-800"
     >
-      <div className="flex cursor-pointer items-center text-sm" onClick={() => setIsOpen(!isOpen)}>
-        {icon}
+      <Pressable onPress={() => setIsOpen(!isOpen)}>
+        <div className="flex cursor-pointer items-center text-sm">
+          {icon}
 
-        {params.category.label}
-      </div>
+          {params.category.label}
+        </div>
+      </Pressable>
 
       {isOpen && (
         <div className="grid grid-cols-2 py-1">
           {params.category.moves.map((move) => {
             return (
-              <Pressable onPress={(event) => openLink(move.url, event)}>
-                <div key={move.url} className="text-muted cursor-pointer text-xs font-semibold">
+              <Pressable key={move.url} onPress={(event) => openLink(move.url, event)}>
+                <div className="text-muted cursor-pointer text-xs font-semibold">
                   <span className="text-muted">{move.displayName}</span>
                 </div>
               </Pressable>
