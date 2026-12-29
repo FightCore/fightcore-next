@@ -1,6 +1,4 @@
-const CompressionPlugin = require('compression-webpack-plugin');
-const path = require('path');
-const { withSentryConfig } = require('@sentry/nextjs');
+const { withSentryConfig } = require('@sentry/nextjs/config');
 
 const withBundleAnalyzer = require('@next/bundle-analyzer')({
   enabled: process.env.ANALYZE === 'true',
@@ -24,32 +22,17 @@ const nextConfig = {
     reactRemoveProperties: true,
   },
   experimental: {
-    optimizePackageImports: ['@heroui/react', '@sentry/browser', 'ka-table', 'd3']
+    optimizePackageImports: ['@heroui/react'],
+    agentUpgrade: false
   },
   productionBrowserSourceMaps: true,
-  sassOptions: {
-    includePaths: [
-      path.join(__dirname, 'styles'),
-      path.join(__dirname, 'node_modules', 'ka-table')
-    ]
-  },
-  /** @type {(config: import('webpack').Configuration, context: import('next/dist/server/config-shared').WebpackConfigContext) => import('webpack').Configuration} */
-  webpack: (config, { isServer }) => {
-    if (!isServer) {
-      config.plugins.push(new CompressionPlugin());
-    }
-    return config;
-  },
 };
 
-module.exports =  withSentryConfig(withBundleAnalyzer(nextConfig), {
-    org: 'fightcore',
-    project: 'fightcore-next',
+module.exports = withSentryConfig(withBundleAnalyzer(nextConfig), {
+  org: 'fightcore',
+  project: 'fightcore-next',
 
-    silent: !process.env.CI, // Can be used to suppress logs
+  silent: !process.env.CI, // Can be used to suppress logs
 
-    // Automatically tree-shake Sentry logger statements to reduce bundle size
-    disableLogger: true,
-
-    tunnelRoute: "/monitoring",
-  })
+  tunnelRoute: "/monitoring",
+})
