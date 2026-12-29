@@ -1,4 +1,4 @@
-const CompressionPlugin = require('compression-webpack-plugin');
+
 const path = require('path');
 const { withSentryConfig } = require('@sentry/nextjs/config');
 
@@ -24,22 +24,15 @@ const nextConfig = {
     reactRemoveProperties: true,
   },
   experimental: {
-    optimizePackageImports: ['@heroui/react', '@sentry/browser', 'ka-table', 'd3'],
+    optimizePackageImports: ['@heroui/react', '@sentry/browser'],
     agentUpgrade: false
   },
   productionBrowserSourceMaps: true,
   sassOptions: {
     includePaths: [
       path.join(__dirname, 'styles'),
-      path.join(__dirname, 'node_modules', 'ka-table')
+      path.join(__dirname, 'node_modules')
     ]
-  },
-  /** @type {(config: import('webpack').Configuration, context: import('next/dist/server/config-shared').WebpackConfigContext) => import('webpack').Configuration} */
-  webpack: (config, { isServer }) => {
-    if (!isServer) {
-      config.plugins.push(new CompressionPlugin());
-    }
-    return config;
   },
 };
 
