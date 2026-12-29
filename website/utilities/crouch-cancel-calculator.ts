@@ -2,7 +2,7 @@ import { CharacterBase } from '@/models/character';
 import { Hitbox } from '@/models/hitbox';
 import { Move } from '@/models/move';
 import { MoveType } from '@/models/move-type';
-import * as Sentry from '@sentry/browser';
+import * as Sentry from '@sentry/nextjs';
 
 export function canBeCrouchCanceled(move: Move): boolean {
   const allowedTypes = [

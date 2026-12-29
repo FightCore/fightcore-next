@@ -1,5 +1,3 @@
-
-const path = require('path');
 const { withSentryConfig } = require('@sentry/nextjs/config');
 
 const withBundleAnalyzer = require('@next/bundle-analyzer')({
@@ -24,16 +22,10 @@ const nextConfig = {
     reactRemoveProperties: true,
   },
   experimental: {
-    optimizePackageImports: ['@heroui/react', '@sentry/browser'],
+    optimizePackageImports: ['@heroui/react'],
     agentUpgrade: false
   },
   productionBrowserSourceMaps: true,
-  sassOptions: {
-    includePaths: [
-      path.join(__dirname, 'styles'),
-      path.join(__dirname, 'node_modules')
-    ]
-  },
 };
 
 module.exports = withSentryConfig(withBundleAnalyzer(nextConfig), {
@@ -41,9 +33,6 @@ module.exports = withSentryConfig(withBundleAnalyzer(nextConfig), {
   project: 'fightcore-next',
 
   silent: !process.env.CI, // Can be used to suppress logs
-
-  // Automatically tree-shake Sentry logger statements to reduce bundle size
-  disableLogger: true,
 
   tunnelRoute: "/monitoring",
 })
